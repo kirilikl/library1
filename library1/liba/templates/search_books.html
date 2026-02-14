@@ -1,0 +1,29 @@
+{% extends 'base.html' %}
+{% load static %}
+{% block title %}Поиск книг{% endblock %}
+
+{% block extra_css %} <link rel="stylesheet" href="{% static 'search_books.css' %}">{% endblock %}
+
+{% block content %}
+    <div class="search_container">
+        <div class="search_panel">
+            <h1>Найти книгу:</h1>
+            <form method="get" action="{% url 'search_books' %}" class="search_form">
+                <input type="text" name="q" placeholder="Введите название книги" class="search_input" autocomplete="off">
+                <button type="submit" class="search_button">🔍Найти</button>
+            </form>
+        </div>
+        <div class="result_container">
+            {% if books %}
+                <h1>Результат поиска:</h3>
+                <ul>
+                    {% for book in books %}
+                    <li><a href="{% url 'book_detail' book.id%}">➡️{{book.title}} - {{book.author}}⬅️</a></li>
+                    {% endfor%}
+                </ul>
+            {% elif request.GET.q %}
+                <h3>Ничего не найдено</h3>
+            {% endif %}
+        </div>
+    </div>
+{% endblock %}

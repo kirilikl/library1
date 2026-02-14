@@ -1,0 +1,33 @@
+{% extends "base.html" %}
+{% load static %}
+{% block title %}Создать книгу{% endblock %}
+{% block extra_css %} <link rel="stylesheet" href="{% static 'create_book.css' %}">{% endblock %}
+
+{% block content %}
+<h1>Добавить книгу</h1>
+
+<form method="POST" enctype="multipart/form-data">
+    {% csrf_token %}
+    <p>
+        <label>Название:</label>
+        {{ form.title }}
+    </p>
+    <p>
+        <label>Автор:</label>
+        {{ form.author }}
+    </p>
+    <p>
+        <label>Обложка:</label>
+        {{ form.image }}
+    </p>
+    <p>
+        <label>Дата публикации:</label>
+        {{ form.published_date }}
+    </p>
+    <p>
+        <label>Описание:</label>
+        {{ form.description }}
+    </p>
+    <button type="submit">Сохранить</button>
+</form>
+{% endblock %}

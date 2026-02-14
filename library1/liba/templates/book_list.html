@@ -1,0 +1,18 @@
+{% extends 'base.html' %}
+{% load static %}
+{% block title %} Каталог книг {% endblock %}
+{% block extra_css %} <link rel="stylesheet" href="{% static 'book_list.css' %}">{% endblock %}
+{% block content %}
+<div class="book_list">
+    {% for i in books %}
+        <div class="book">
+            <a href="{% url 'book_detail' i.id %}">
+                <h3>📚{{i.title}}</h3>
+            </a>
+            <h4>👥{{i.author}}</h4>
+            <p>📆{{i.published_date}}</p>
+        </div>
+
+    {% endfor %}
+</div>
+{% endblock %}

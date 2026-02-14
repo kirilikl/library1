@@ -1,0 +1,8 @@
+.book{
+    border: 1px solid black;
+    width: 40vw;
+    border-radius: 5px;
+    background-color: rgb(59, 134, 59);
+    padding: 5px;
+    margin: 5px;
+}

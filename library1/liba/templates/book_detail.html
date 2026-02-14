@@ -1,0 +1,14 @@
+{% extends 'base.html' %}
+{% load static %}
+{% block title %}{{ book.title }}{% endblock %}
+
+{% block extra_css %} <link rel="stylesheet" href="{% static 'book_detail.css' %}">{% endblock %}
+{% block content %}
+    <div class="book_detail">
+        <h1>{{book.title}}</h1>
+        <h2>{{book.author}}</h2>
+        <img src="{% static book.img_src %}">
+        <h3>{{book.published_date}}</h3>
+        <p>{{book.description}}</p>
+    </div>
+{% endblock %}

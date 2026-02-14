@@ -1,0 +1,24 @@
+.search_panel{
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    border-bottom: 5px dashed black;
+    border-top: 5px dashed black;
+    padding: 3px;
+}
+
+input{
+    width: 20vw;
+    font-size: 1em;
+    height: 1em;
+}
+
+
+h1{
+    text-align: center;
+}
+a{
+    color: black;
+    font-size: 24px;
+}
